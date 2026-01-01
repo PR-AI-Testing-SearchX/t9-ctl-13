@@ -1,0 +1,15 @@
+title: "AddressMe"
+theme: minima
+
+header_pages:
+  - UserGuide.md
+  - DeveloperGuide.md
+  - AboutUs.md
+
+markdown: kramdown
+
+repository: "AY2526S2-CS2103T-W14-3/tp"
+github_icon: "images/github-icon.png"
+
+plugins:
+  - jemoji

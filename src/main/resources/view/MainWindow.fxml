@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Scene?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.HBox?>
+<fx:root type="javafx.stage.Stage" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+         title="Address Me" minWidth="780" minHeight="600" onCloseRequest="#handleExit">
+  <fx:define>
+    <ToggleGroup fx:id="themeToggleGroup" />
+  </fx:define>
+  <icons>
+    <Image url="@/images/address_me.png" />
+  </icons>
+  <scene>
+    <Scene>
+      <stylesheets>
+        <URL value="@Extensions.css" />
+      </stylesheets>
+
+      <VBox styleClass="stack-pane">
+        <MenuBar fx:id="menuBar" VBox.vgrow="NEVER">
+          <Menu mnemonicParsing="false" text="File">
+            <MenuItem mnemonicParsing="false" onAction="#handleExit" text="Exit" />
+          </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <MenuItem fx:id="helpMenuItem" mnemonicParsing="false" onAction="#handleHelp" text="Help" />
+          </Menu>
+          <Menu mnemonicParsing="false" text="View">
+            <RadioMenuItem fx:id="lightThemeMenuItem" mnemonicParsing="false"
+                           onAction="#handleLightTheme" text="Light Theme" toggleGroup="$themeToggleGroup" />
+            <RadioMenuItem fx:id="darkThemeMenuItem" mnemonicParsing="false"
+                           onAction="#handleDarkTheme" text="Dark Theme" toggleGroup="$themeToggleGroup" />
+          </Menu>
+        </MenuBar>
+        <SplitPane dividerPositions="0.9" orientation="VERTICAL" prefWidth="200.0" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" styleClass="split-pane">
+          <items>
+            <SplitPane dividerPositions="0.5" prefWidth="200.0" prefHeight="400.0" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" styleClass="split-pane">
+              <items>
+                <VBox fx:id="locationList" styleClass="stack-pane" minWidth="340" prefWidth="340" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                  <padding>
+                    <Insets top="10" right="10" bottom="10" left="10" />
+                  </padding>
+                  <StackPane fx:id="locationListPanelPlaceholder" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <VBox fx:id="detailPanel" styleClass="stack-pane" minWidth="340" prefWidth="340" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                  <padding>
+                    <Insets top="10" right="10" bottom="10" left="10" />
+                  </padding>
+                  <StackPane fx:id="plannerPanelPlaceholder" styleClass="stack-pane" VBox.vgrow="ALWAYS"/>
+                </VBox>
+              </items>
+            </SplitPane>
+
+            <StackPane VBox.vgrow="NEVER" fx:id="resultDisplayPlaceholder" styleClass="vbox-dark"
+                       minHeight="100" prefHeight="100" maxHeight="400">
+              <padding>
+                <Insets top="10" right="10" bottom="5" left="10" />
+              </padding>
+            </StackPane>
+          </items>
+        </SplitPane>
+
+        <StackPane VBox.vgrow="NEVER" fx:id="commandBoxPlaceholder" styleClass="vbox-dark">
+          <padding>
+            <Insets top="5" right="10" bottom="10" left="10" />
+          </padding>
+        </StackPane>
+
+        <StackPane fx:id="statusbarPlaceholder" VBox.vgrow="NEVER" />
+      </VBox>
+    </Scene>
+  </scene>
+</fx:root>

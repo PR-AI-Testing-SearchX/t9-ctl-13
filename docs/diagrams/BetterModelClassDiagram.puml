@@ -1,0 +1,23 @@
+@startuml
+!include style.puml
+skinparam arrowThickness 1.1
+skinparam arrowColor MODEL_COLOR
+skinparam classBackgroundColor MODEL_COLOR
+
+AddressBook *-right-> "1" UniqueLocationList
+AddressBook *-right-> "1" UniqueTagList
+UniqueTagList -[hidden]down- UniqueLocationList
+UniqueTagList -[hidden]down- UniqueLocationList
+
+UniqueTagList -right-> "*" Tag
+UniqueLocationList -right-> Location
+
+Location -up-> "*" Tag
+
+Location *--> "1" Name
+Location *--> "0..1" Phone
+Location *--> "0..1" Email
+Location *--> "0..1" Address
+Location *--> "0..1" PostalCode
+Location *--> "*" VisitDate
+@enduml

@@ -1,0 +1,116 @@
+package seedu.address.model;
+
+import static java.util.Objects.requireNonNull;
+
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Objects;
+
+import seedu.address.commons.core.GuiSettings;
+import seedu.address.commons.core.Theme;
+
+/**
+ * Represents User's preferences.
+ */
+public class UserPrefs implements ReadOnlyUserPrefs {
+
+    private GuiSettings guiSettings = new GuiSettings();
+    private Theme theme = Theme.LIGHT;
+    private Path addressBookFilePath = Paths.get("data" , "addressbook.json");
+    private Path shortcutMapFilePath = Paths.get("data", "shortcut.json");
+
+    /**
+     * Creates a {@code UserPrefs} with default values.
+     */
+    public UserPrefs() {}
+
+    /**
+     * Creates a {@code UserPrefs} with the prefs in {@code userPrefs}.
+     */
+    public UserPrefs(ReadOnlyUserPrefs userPrefs) {
+        this();
+        resetData(userPrefs);
+    }
+
+    /**
+     * Resets the existing data of this {@code UserPrefs} with {@code newUserPrefs}.
+     */
+    public void resetData(ReadOnlyUserPrefs newUserPrefs) {
+        requireNonNull(newUserPrefs);
+        setGuiSettings(newUserPrefs.getGuiSettings());
+        setTheme(newUserPrefs.getTheme());
+        setAddressBookFilePath(newUserPrefs.getAddressBookFilePath());
+        setShortcutMapFilePath(newUserPrefs.getShortcutMapFilePath());
+    }
+
+    public GuiSettings getGuiSettings() {
+        return guiSettings;
+    }
+
+    public void setGuiSettings(GuiSettings guiSettings) {
+        requireNonNull(guiSettings);
+        this.guiSettings = guiSettings;
+    }
+
+    @Override
+    public Theme getTheme() {
+        return theme;
+    }
+
+    public void setTheme(Theme theme) {
+        requireNonNull(theme);
+        this.theme = theme;
+    }
+
+    public Path getAddressBookFilePath() {
+        return addressBookFilePath;
+    }
+
+    public void setAddressBookFilePath(Path addressBookFilePath) {
+        requireNonNull(addressBookFilePath);
+        this.addressBookFilePath = addressBookFilePath;
+    }
+
+    public Path getShortcutMapFilePath() {
+        return shortcutMapFilePath;
+    }
+
+    public void setShortcutMapFilePath(Path shortcutMapFilePath) {
+        requireNonNull(shortcutMapFilePath);
+        this.shortcutMapFilePath = shortcutMapFilePath;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other == this) {
+            return true;
+        }
+
+        // instanceof handles nulls
+        if (!(other instanceof UserPrefs)) {
+            return false;
+        }
+
+        UserPrefs otherUserPrefs = (UserPrefs) other;
+        return guiSettings.equals(otherUserPrefs.guiSettings)
+                && theme == otherUserPrefs.theme
+                && addressBookFilePath.equals(otherUserPrefs.addressBookFilePath)
+                && shortcutMapFilePath.equals(otherUserPrefs.shortcutMapFilePath);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(guiSettings, theme, addressBookFilePath, shortcutMapFilePath);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Gui Settings : " + guiSettings);
+        sb.append("\nTheme : " + theme);
+        sb.append("\nLocal data file location : " + addressBookFilePath);
+        sb.append("\nShortcut file location : " + shortcutMapFilePath);
+        return sb.toString();
+    }
+
+}
